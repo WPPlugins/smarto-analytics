@@ -1,0 +1,479 @@
+/**
+ * Smarto Analytics chart kit styles.
+ *
+ * Colors come from CSS variables set by the app. The block below only
+ * fills in variables the app has not set (zero specificity).
+ */
+
+:where(.sa-app) {
+	--sa-chart-1: #0c4ee8;
+	--sa-chart-2: #2d8967;
+	--sa-chart-3: #e0a526;
+	--sa-chart-4: #d9482b;
+	--sa-chart-5: #0f1f9e;
+	--sa-chart-6: #4fb0d9;
+	--sa-chart-7: #7a8a2e;
+	--sa-chart-8: #9a6a3a;
+	--sa-grid: #e9eef1;
+	--sa-axis-text: #5f676e;
+	--sa-compare: #a3adb5;
+	--sa-tooltip-bg: #0b0c10;
+	--sa-tooltip-text: #ffffff;
+	--sa-surface: #ffffff;
+	--sa-text: #0b0c10;
+	--sa-border: #dfe5e8;
+	--sa-focus: #0c4ee8;
+}
+
+.sa-chart {
+	position: relative;
+	min-width: 0;
+	color: var(--sa-text);
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+/* Toolbar and table toggle */
+
+.sa-chart-toolbar {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 6px;
+}
+
+.sa-chart-toggle {
+	appearance: none;
+	margin: 0;
+	padding: 2px 4px;
+	border: 0;
+	border-radius: 3px;
+	background: none;
+	color: var(--sa-axis-text);
+	font: inherit;
+	font-size: 12px;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+}
+
+.sa-chart-toggle:hover {
+	color: var(--sa-text);
+}
+
+.sa-chart-toggle[hidden] {
+	display: none;
+}
+
+.sa-chart-toggle:focus-visible,
+.sa-chart a:focus-visible {
+	outline: 2px solid var(--sa-focus);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* Chart body and SVG parts */
+
+.sa-chart-body {
+	position: relative;
+}
+
+.sa-chart-body[hidden] {
+	display: none;
+}
+
+.sa-chart-svg {
+	display: block;
+	overflow: visible;
+}
+
+.sa-chart-tick {
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+}
+
+.sa-chart-hover-band {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.sa-chart-crosshair {
+	pointer-events: none;
+}
+
+.sa-chart-hit,
+.sa-chart-cell,
+.sa-chart-slice {
+	outline: none;
+}
+
+.sa-chart-hit:focus-visible {
+	stroke: var(--sa-focus);
+	stroke-width: 2;
+}
+
+.sa-chart-empty {
+	margin: 0;
+	padding: 32px 8px;
+	color: var(--sa-axis-text);
+	text-align: center;
+}
+
+/* Tooltip */
+
+.sa-chart-tooltip {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 5;
+	box-sizing: border-box;
+	min-width: 120px;
+	max-width: 260px;
+	padding: 8px 10px;
+	border-radius: 6px;
+	background: var(--sa-tooltip-bg);
+	color: var(--sa-tooltip-text);
+	font-size: 12px;
+	line-height: 1.4;
+	box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+	pointer-events: none;
+}
+
+.sa-chart-tooltip[hidden] {
+	display: none;
+}
+
+.sa-chart-tooltip-title {
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.sa-chart-tooltip-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.sa-chart-tooltip-name {
+	flex: 1;
+	opacity: 0.85;
+	overflow-wrap: anywhere;
+}
+
+.sa-chart-tooltip-value {
+	margin-left: auto;
+	padding-left: 8px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Legend and swatches */
+
+.sa-chart-swatch {
+	display: inline-block;
+	flex: none;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	background: var(--sa-swatch);
+}
+
+.sa-chart-swatch.is-dashed {
+	width: 12px;
+	height: 0;
+	border-top: 2px dashed var(--sa-swatch);
+	border-radius: 0;
+	background: none;
+}
+
+.sa-chart-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--sa-axis-text);
+	font-size: 12px;
+	list-style: none;
+}
+
+.sa-chart-legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+/* Data table: screen reader only until the toggle shows it */
+
+.sa-sr-table,
+.sa-chart-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+}
+
+.sa-chart.is-table-view .sa-chart-table {
+	max-height: 360px;
+	overflow: auto;
+}
+
+.sa-chart.is-table-view .sa-sr-table {
+	position: static !important;
+	width: 100%;
+	height: auto;
+	margin: 0;
+	overflow: visible;
+	clip: auto;
+	clip-path: none;
+	border-collapse: collapse;
+	font-size: 12px;
+	white-space: normal;
+}
+
+.sa-chart.is-table-view .sa-sr-table caption {
+	padding: 0 0 6px;
+	font-weight: 600;
+	text-align: left;
+}
+
+.sa-chart.is-table-view .sa-sr-table th,
+.sa-chart.is-table-view .sa-sr-table td {
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--sa-border);
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.sa-chart.is-table-view .sa-sr-table thead th {
+	position: sticky;
+	top: 0;
+	background: var(--sa-surface);
+	color: var(--sa-axis-text);
+	font-weight: 600;
+}
+
+.sa-chart.is-table-view .sa-sr-table th[scope="row"],
+.sa-chart.is-table-view .sa-sr-table thead th:first-child {
+	font-weight: 400;
+	text-align: left;
+}
+
+/* Horizontal ranked bars */
+
+.sa-chart-hbars {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sa-chart-hrow {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	box-sizing: border-box;
+	min-height: 32px;
+	margin: 0;
+	padding: 6px 10px;
+	overflow: hidden;
+	border-radius: 4px;
+}
+
+.sa-chart-hrow-fill {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	border-radius: 4px;
+	opacity: 0.14;
+	pointer-events: none;
+	transition: opacity 0.15s ease;
+}
+
+.sa-chart-hrow:hover .sa-chart-hrow-fill {
+	opacity: 0.22;
+}
+
+.sa-chart-hrow-label {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.sa-chart-hrow-name {
+	color: var(--sa-text);
+	text-decoration: none;
+}
+
+a.sa-chart-hrow-name:hover {
+	text-decoration: underline;
+}
+
+.sa-chart-hrow-secondary {
+	display: block;
+	color: var(--sa-axis-text);
+	font-size: 12px;
+}
+
+.sa-chart-hrow-value {
+	position: relative;
+	flex: none;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Donut */
+
+.sa-chart-donut {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px 24px;
+}
+
+.sa-chart-donut-figure {
+	flex: 1 1 140px;
+	width: 100%;
+}
+
+.sa-chart-slice {
+	transition: opacity 0.15s ease;
+}
+
+.sa-chart-slice.is-dim {
+	opacity: 0.35;
+}
+
+.sa-chart-slice:focus-visible {
+	stroke: var(--sa-focus);
+	stroke-width: 3;
+}
+
+.sa-chart-donut-center-value {
+	fill: var(--sa-text);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.sa-chart-donut-legend {
+	display: grid;
+	flex: 1 1 200px;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	font-size: 12px;
+	list-style: none;
+}
+
+.sa-chart-donut-item {
+	display: grid;
+	grid-template-columns: auto 1fr auto auto;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 4px 6px;
+	border-radius: 4px;
+}
+
+.sa-chart-donut-item.is-active {
+	background: var(--sa-grid);
+}
+
+.sa-chart-donut-label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.sa-chart-donut-value {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.sa-chart-donut-pct {
+	min-width: 3.5em;
+	color: var(--sa-axis-text);
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+/* Heatmap */
+
+.sa-chart-cell.is-active {
+	stroke: var(--sa-text);
+	stroke-width: 1.5;
+}
+
+.sa-chart-cell:focus-visible {
+	stroke: var(--sa-focus);
+	stroke-width: 2;
+}
+
+.sa-chart-heat-legend {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 4px;
+	margin-top: 6px;
+	color: var(--sa-axis-text);
+	font-size: 11px;
+}
+
+.sa-chart-heat-swatch {
+	width: 12px;
+	height: 12px;
+	border-radius: 2px;
+}
+
+/* Sparkline */
+
+.sa-chart-spark {
+	display: block;
+	min-width: 0;
+}
+
+.sa-chart-spark-svg {
+	display: block;
+	overflow: visible;
+}
+
+/* Entry motion, removed for people who prefer reduced motion */
+
+.sa-chart.is-entering .sa-chart-body > :not(.sa-chart-tooltip) {
+	animation: sa-chart-in 0.35s ease-out both;
+}
+
+@keyframes sa-chart-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.sa-chart-reduced-motion,
+.sa-chart-reduced-motion * {
+	animation: none !important;
+	transition: none !important;
+}
+
+.sa-chart-tooltip-row.is-note {
+	display: block;
+	margin-top: 4px;
+	padding-top: 4px;
+	border-top: 1px solid rgb(255 255 255 / 0.2);
+	overflow-wrap: anywhere;
+}

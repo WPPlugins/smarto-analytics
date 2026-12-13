@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "smarto-analytics/popular-posts",
+	"title": "Popular Posts",
+	"category": "widgets",
+	"icon": "chart-bar",
+	"description": "Your most viewed posts, counted by Smarto Analytics.",
+	"keywords": [ "popular", "most viewed", "trending" ],
+	"textdomain": "smarto-analytics",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"count": { "type": "number", "default": 5 },
+		"period": { "type": "string", "default": "30d", "enum": [ "30d", "all" ] },
+		"postType": { "type": "string", "default": "post" },
+		"showViews": { "type": "boolean", "default": true },
+		"display": { "type": "string", "default": "list", "enum": [ "list", "cards", "compact" ] }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true, "link": true },
+		"spacing": { "padding": true, "margin": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css"
+}
